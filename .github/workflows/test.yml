@@ -1,0 +1,87 @@
+name: Universe QA
+run-name: QA ${{ inputs.suite || 'publish' }} ${{ inputs.profile || 'dashboard' }}
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Suite pengujian
+        type: choice
+        options: [smoke, auth]
+        default: smoke
+      profile:
+        description: Profil Chromium
+        type: choice
+        options: [both, desktop, mobile]
+        default: both
+      confirm_auth:
+        description: Izin login/logout global akun QA (wajib untuk auth)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: universe-qa
+  cancel-in-progress: false
+jobs:
+  test-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        if: github.event_name == 'workflow_dispatch'
+        run: npx playwright install --with-deps chromium
+      - name: Execute Playwright
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/run.mjs
+        env:
+          DASH_SUITE: ${{ inputs.suite }}
+          DASH_PROFILE: ${{ inputs.profile }}
+          CONFIRM_AUTH: ${{ inputs.confirm_auth }}
+          CRM_TEST_USERNAME: ${{ secrets.CRM_TEST_USERNAME }}
+          CRM_TEST_PASSWORD: ${{ secrets.CRM_TEST_PASSWORD }}
+      - name: Load previous history
+        run: git fetch origin gh-pages:refs/remotes/origin/gh-pages || true
+      - name: Build dashboard
+        run: node scripts/build.mjs
+      - name: Publish dashboard source
+        run: |
+          cd site
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Publish dashboard and test results"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Upload result
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-result
+          path: .runtime/result.json
+          retention-days: 14
+      - name: Mark failing test run
+        if: github.event_name == 'workflow_dispatch'
+        run: node -e "const r=require('./.runtime/result.json'); if(r.status!=='passed') process.exit(1)"

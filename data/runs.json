@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "423bfdfe-d836-42cc-98b9-15bac039dfc6",
+    "suite": "smoke",
+    "profile": "desktop",
+    "target": "https://edvanusd.github.io/universe-crm/",
+    "source": "dashboard",
+    "startedAt": "2026-12-09T08:00:21.968Z",
+    "endedAt": "2026-12-09T08:00:22.047Z",
+    "status": "cancelled",
+    "tests": [],
+    "logs": [
+      {
+        "at": "2026-12-09T08:00:21.972Z",
+        "message": "Playwright dimulai. Target hanya-baca; kredensial tidak disimpan."
+      },
+      {
+        "at": "2026-12-09T08:00:22.047Z",
+        "message": "Eksekusi selesai: cancelled."
+      }
+    ],
+    "duration": 79
+  },
+  {
+    "id": "9bcc9ab9-abf6-409a-a6f1-c4ef339dd3dd",
+    "suite": "smoke",
+    "profile": "desktop",
+    "target": "https://edvanusd.github.io/universe-crm/",
+    "source": "dashboard",
+    "startedAt": "2026-12-09T07:58:44.557Z",
+    "endedAt": "2026-12-09T07:58:44.724Z",
+    "status": "cancelled",
+    "tests": [],
+    "logs": [
+      {
+        "at": "2026-12-09T07:58:44.558Z",
+        "message": "Playwright dimulai. Target hanya-baca; kredensial tidak disimpan."
+      },
+      {
+        "at": "2026-12-09T07:58:44.724Z",
+        "message": "Eksekusi selesai: cancelled."
+      }
+    ],
+    "duration": 167
+  },
+  {
+    "id": "cff8e26a-5c21-4c03-89f0-e47fe1c7a315",
+    "suite": "smoke",
+    "profile": "both",
+    "target": "https://edvanusd.github.io/universe-crm/",
+    "source": "dashboard",
+    "startedAt": "2026-12-09T07:56:36.195Z",
+    "endedAt": "2026-12-09T07:57:11.126Z",
+    "status": "passed",
+    "tests": [
+      {
+        "id": "41d3fd2474a19feb00a1-c61b3c7f25052b78ef5d",
+        "title": "LIVE: halaman login, label, dan logo tersedia",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 860,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-4125bfaea8a58f4e401e",
+        "title": "LIVE: password disamarkan dan autocomplete sesuai",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 561,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0bc44aa2ebffd4b6e2b7",
+        "title": "LIVE: validasi kedua field kosong",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 1682,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e0064d9d7ea508df57e1",
+        "title": "LIVE: validasi password kosong",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 1675,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-ec8cae8ade69e2187f2a",
+        "title": "LIVE: validasi username kosong",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 838,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e3c21c09958b2bf7fac1",
+        "title": "LIVE: validasi username hanya spasi",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 828,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-d2161097eff25a4a93b3",
+        "title": "LIVE: navigasi keyboard dan submit dengan Enter",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 747,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-7157443476ebfba67f4c",
+        "title": "LIVE: reload tetap meminta autentikasi",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 902,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e175bb013dcaed01d125",
+        "title": "LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 826,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0fa54975f2224cf79b8b",
+        "title": "LIVE: boot halaman tanpa exception JavaScript",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 759,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-892d156c216956fc94dd",
+        "title": "MOCK: username tidak ditemukan dan input dinormalisasi",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 899,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-75d266fccfec54137a22",
+        "title": "MOCK: karyawan tidak aktif ditolak",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 905,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-830b5fc76cdf964bf679",
+        "title": "MOCK: kredensial salah ditangani oleh UI",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 1009,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-c7fb2887496f732171dc",
+        "title": "MOCK: tombol dinonaktifkan selama request lalu aktif kembali",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 982,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-7195980ec6d13cb4ae03",
+        "title": "LIVE: halaman login, label, dan logo tersedia",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 806,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-d9acca5d785a115f124c",
+        "title": "LIVE: password disamarkan dan autocomplete sesuai",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 1579,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-31110f1118d4319da931",
+        "title": "LIVE: validasi kedua field kosong",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 2099,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0bb90a4634ec65331934",
+        "title": "LIVE: validasi password kosong",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 1748,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-54ab3f1b27a48f41dfdd",
+        "title": "LIVE: validasi username kosong",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 1056,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0e62d2a5e20900bfbbef",
+        "title": "LIVE: validasi username hanya spasi",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 2592,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-7a86061f8decaa476cfd",
+        "title": "LIVE: navigasi keyboard dan submit dengan Enter",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 702,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e1a48a0088d9a782250c",
+        "title": "LIVE: reload tetap meminta autentikasi",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 779,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-67fdf16c052c6de097c6",
+        "title": "LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 810,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-63f40f92beb967ccaf3b",
+        "title": "LIVE: boot halaman tanpa exception JavaScript",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 712,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-76bc05e55ac7502fc91d",
+        "title": "MOCK: username tidak ditemukan dan input dinormalisasi",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 983,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-446078740d007f757d50",
+        "title": "MOCK: karyawan tidak aktif ditolak",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 1272,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-d384b691514cd3c68364",
+        "title": "MOCK: kredensial salah ditangani oleh UI",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 1177,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-9a9d16d6154510b0d002",
+        "title": "MOCK: tombol dinonaktifkan selama request lalu aktif kembali",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 2841,
+        "steps": [],
+        "error": ""
+      }
+    ],
+    "logs": [
+      {
+        "at": "2026-12-09T07:56:36.196Z",
+        "message": "Playwright dimulai. Target hanya-baca; kredensial tidak disimpan."
+      },
+      {
+        "at": "2026-12-09T07:56:36.848Z",
+        "message": "28 test dijadwalkan."
+      },
+      {
+        "at": "2026-12-09T07:56:37.251Z",
+        "message": "Mulai: LIVE: halaman login, label, dan logo tersedia · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:38.310Z",
+        "message": "passed: LIVE: halaman login, label, dan logo tersedia · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:38.311Z",
+        "message": "Mulai: LIVE: password disamarkan dan autocomplete sesuai · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:38.885Z",
+        "message": "passed: LIVE: password disamarkan dan autocomplete sesuai · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:38.886Z",
+        "message": "Mulai: LIVE: validasi kedua field kosong · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:40.580Z",
+        "message": "passed: LIVE: validasi kedua field kosong · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:40.581Z",
+        "message": "Mulai: LIVE: validasi password kosong · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:42.265Z",
+        "message": "passed: LIVE: validasi password kosong · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:42.265Z",
+        "message": "Mulai: LIVE: validasi username kosong · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:43.117Z",
+        "message": "passed: LIVE: validasi username kosong · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:43.117Z",
+        "message": "Mulai: LIVE: validasi username hanya spasi · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:43.949Z",
+        "message": "passed: LIVE: validasi username hanya spasi · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:43.949Z",
+        "message": "Mulai: LIVE: navigasi keyboard dan submit dengan Enter · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:44.713Z",
+        "message": "passed: LIVE: navigasi keyboard dan submit dengan Enter · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:44.714Z",
+        "message": "Mulai: LIVE: reload tetap meminta autentikasi · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:45.626Z",
+        "message": "passed: LIVE: reload tetap meminta autentikasi · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:45.627Z",
+        "message": "Mulai: LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:46.465Z",
+        "message": "passed: LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:46.465Z",
+        "message": "Mulai: LIVE: boot halaman tanpa exception JavaScript · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:47.233Z",
+        "message": "passed: LIVE: boot halaman tanpa exception JavaScript · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:47.233Z",
+        "message": "Mulai: MOCK: username tidak ditemukan dan input dinormalisasi · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:48.141Z",
+        "message": "passed: MOCK: username tidak ditemukan dan input dinormalisasi · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:48.142Z",
+        "message": "Mulai: MOCK: karyawan tidak aktif ditolak · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:49.055Z",
+        "message": "passed: MOCK: karyawan tidak aktif ditolak · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:49.056Z",
+        "message": "Mulai: MOCK: kredensial salah ditangani oleh UI · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:50.073Z",
+        "message": "passed: MOCK: kredensial salah ditangani oleh UI · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:50.073Z",
+        "message": "Mulai: MOCK: tombol dinonaktifkan selama request lalu aktif kembali · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:51.063Z",
+        "message": "passed: MOCK: tombol dinonaktifkan selama request lalu aktif kembali · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:51.535Z",
+        "message": "Mulai: LIVE: halaman login, label, dan logo tersedia · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:52.538Z",
+        "message": "passed: LIVE: halaman login, label, dan logo tersedia · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:52.539Z",
+        "message": "Mulai: LIVE: password disamarkan dan autocomplete sesuai · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:54.131Z",
+        "message": "passed: LIVE: password disamarkan dan autocomplete sesuai · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:54.131Z",
+        "message": "Mulai: LIVE: validasi kedua field kosong · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:56.240Z",
+        "message": "passed: LIVE: validasi kedua field kosong · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:56.240Z",
+        "message": "Mulai: LIVE: validasi password kosong · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:57.997Z",
+        "message": "passed: LIVE: validasi password kosong · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:57.997Z",
+        "message": "Mulai: LIVE: validasi username kosong · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:59.062Z",
+        "message": "passed: LIVE: validasi username kosong · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:56:59.063Z",
+        "message": "Mulai: LIVE: validasi username hanya spasi · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:01.664Z",
+        "message": "passed: LIVE: validasi username hanya spasi · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:01.664Z",
+        "message": "Mulai: LIVE: navigasi keyboard dan submit dengan Enter · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:02.386Z",
+        "message": "passed: LIVE: navigasi keyboard dan submit dengan Enter · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:02.386Z",
+        "message": "Mulai: LIVE: reload tetap meminta autentikasi · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:03.177Z",
+        "message": "passed: LIVE: reload tetap meminta autentikasi · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:03.177Z",
+        "message": "Mulai: LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:04.002Z",
+        "message": "passed: LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:04.002Z",
+        "message": "Mulai: LIVE: boot halaman tanpa exception JavaScript · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:04.723Z",
+        "message": "passed: LIVE: boot halaman tanpa exception JavaScript · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:04.725Z",
+        "message": "Mulai: MOCK: username tidak ditemukan dan input dinormalisasi · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:05.719Z",
+        "message": "passed: MOCK: username tidak ditemukan dan input dinormalisasi · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:05.719Z",
+        "message": "Mulai: MOCK: karyawan tidak aktif ditolak · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:07.000Z",
+        "message": "passed: MOCK: karyawan tidak aktif ditolak · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:07.001Z",
+        "message": "Mulai: MOCK: kredensial salah ditangani oleh UI · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:08.187Z",
+        "message": "passed: MOCK: kredensial salah ditangani oleh UI · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:08.187Z",
+        "message": "Mulai: MOCK: tombol dinonaktifkan selama request lalu aktif kembali · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:11.036Z",
+        "message": "passed: MOCK: tombol dinonaktifkan selama request lalu aktif kembali · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:57:11.126Z",
+        "message": "Eksekusi selesai: passed."
+      }
+    ],
+    "reporterStatus": "passed",
+    "duration": 34931
+  },
+  {
+    "id": "28cfb121-4c1c-485a-af66-2ce04d4ee7bf",
+    "suite": "smoke",
+    "profile": "desktop",
+    "target": "https://edvanusd.github.io/universe-crm/",
+    "source": "dashboard",
+    "startedAt": "2026-12-09T07:54:20.624Z",
+    "endedAt": "2026-12-09T07:54:20.781Z",
+    "status": "cancelled",
+    "tests": [],
+    "logs": [
+      {
+        "at": "2026-12-09T07:54:20.625Z",
+        "message": "Playwright dimulai. Target hanya-baca; kredensial tidak disimpan."
+      },
+      {
+        "at": "2026-12-09T07:54:20.781Z",
+        "message": "Eksekusi selesai: cancelled."
+      }
+    ],
+    "duration": 157
+  },
+  {
+    "id": "9b7bde2f-0a78-4c6d-b31e-319e74f28713",
+    "suite": "auth",
+    "profile": "both",
+    "target": "https://edvanusd.github.io/universe-crm/",
+    "source": "dashboard",
+    "startedAt": "2026-12-09T07:53:04.160Z",
+    "endedAt": "2026-12-09T07:53:18.000Z",
+    "status": "passed",
+    "tests": [
+      {
+        "id": "54f44905dc7ce2cd4d41-0502750a4e828aafc557",
+        "title": "LIVE AUTH: login, navigasi hanya-baca, persistensi sesi, dan logout",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 6359,
+        "steps": [
+          {
+            "title": "Login nyata dan dashboard tampil",
+            "status": "passed",
+            "duration": 3966,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Leads",
+            "status": "passed",
+            "duration": 131,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Pelanggan",
+            "status": "passed",
+            "duration": 87,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Penjualan",
+            "status": "passed",
+            "duration": 98,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Produk",
+            "status": "passed",
+            "duration": 92,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Laporan",
+            "status": "passed",
+            "duration": 229,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Pipeline",
+            "status": "passed",
+            "duration": 105,
+            "error": ""
+          },
+          {
+            "title": "Kembali ke Ringkasan",
+            "status": "passed",
+            "duration": 100,
+            "error": ""
+          },
+          {
+            "title": "Sesi tetap aktif setelah reload",
+            "status": "passed",
+            "duration": 587,
+            "error": ""
+          },
+          {
+            "title": "Logout kembali ke login",
+            "status": "passed",
+            "duration": 353,
+            "error": ""
+          },
+          {
+            "title": "Reload setelah logout tidak membuka dashboard",
+            "status": "passed",
+            "duration": 394,
+            "error": ""
+          },
+          {
+            "title": "Tidak ada write CRM atau exception JavaScript",
+            "status": "passed",
+            "duration": 1,
+            "error": ""
+          }
+        ],
+        "error": ""
+      },
+      {
+        "id": "54f44905dc7ce2cd4d41-a214400c69757a481126",
+        "title": "LIVE AUTH: login, navigasi hanya-baca, persistensi sesi, dan logout",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 4995,
+        "steps": [
+          {
+            "title": "Login nyata dan dashboard tampil",
+            "status": "passed",
+            "duration": 2400,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Leads",
+            "status": "passed",
+            "duration": 101,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Pelanggan",
+            "status": "passed",
+            "duration": 117,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Penjualan",
+            "status": "passed",
+            "duration": 74,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Produk",
+            "status": "passed",
+            "duration": 95,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Laporan",
+            "status": "passed",
+            "duration": 221,
+            "error": ""
+          },
+          {
+            "title": "Navigasi Pipeline",
+            "status": "passed",
+            "duration": 108,
+            "error": ""
+          },
+          {
+            "title": "Kembali ke Ringkasan",
+            "status": "passed",
+            "duration": 111,
+            "error": ""
+          },
+          {
+            "title": "Sesi tetap aktif setelah reload",
+            "status": "passed",
+            "duration": 934,
+            "error": ""
+          },
+          {
+            "title": "Logout kembali ke login",
+            "status": "passed",
+            "duration": 332,
+            "error": ""
+          },
+          {
+            "title": "Reload setelah logout tidak membuka dashboard",
+            "status": "passed",
+            "duration": 375,
+            "error": ""
+          },
+          {
+            "title": "Tidak ada write CRM atau exception JavaScript",
+            "status": "passed",
+            "duration": 1,
+            "error": ""
+          }
+        ],
+        "error": ""
+      }
+    ],
+    "logs": [
+      {
+        "at": "2026-12-09T07:53:04.162Z",
+        "message": "Playwright dimulai. Target hanya-baca; kredensial tidak disimpan."
+      },
+      {
+        "at": "2026-12-09T07:53:05.168Z",
+        "message": "2 test dijadwalkan."
+      },
+      {
+        "at": "2026-12-09T07:53:05.683Z",
+        "message": "Mulai: LIVE AUTH: login, navigasi hanya-baca, persistensi sesi, dan logout · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:53:12.274Z",
+        "message": "passed: LIVE AUTH: login, navigasi hanya-baca, persistensi sesi, dan logout · desktop-chromium"
+      },
+      {
+        "at": "2026-12-09T07:53:12.741Z",
+        "message": "Mulai: LIVE AUTH: login, navigasi hanya-baca, persistensi sesi, dan logout · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:53:17.911Z",
+        "message": "passed: LIVE AUTH: login, navigasi hanya-baca, persistensi sesi, dan logout · mobile-chromium"
+      },
+      {
+        "at": "2026-12-09T07:53:18.000Z",
+        "message": "Eksekusi selesai: passed."
+      }
+    ],
+    "reporterStatus": "passed",
+    "duration": 13840
+  },
+  {
+    "id": "a7d8347b-a1b9-415e-8b8d-77ffc650f322",
+    "suite": "smoke",
+    "profile": "both",
+    "target": "https://edvanusd.github.io/universe-crm/",
+    "source": "import",
+    "startedAt": "2026-12-09T06:50:49.446Z",
+    "endedAt": "2026-12-09T06:54:39.762Z",
+    "duration": 230316.381,
+    "status": "failed",
+    "tests": [
+      {
+        "id": "41d3fd2474a19feb00a1-c61b3c7f25052b78ef5d-0",
+        "title": "LIVE: halaman login, label, dan logo tersedia",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 8804,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-c61b3c7f25052b78ef5d-1",
+        "title": "LIVE: halaman login, label, dan logo tersedia",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 4726,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-4125bfaea8a58f4e401e-0",
+        "title": "LIVE: password disamarkan dan autocomplete sesuai",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 7664,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-4125bfaea8a58f4e401e-1",
+        "title": "LIVE: password disamarkan dan autocomplete sesuai",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 4073,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0bc44aa2ebffd4b6e2b7-0",
+        "title": "LIVE: validasi kedua field kosong",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 7971,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0bc44aa2ebffd4b6e2b7-1",
+        "title": "LIVE: validasi kedua field kosong",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 6296,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e0064d9d7ea508df57e1-0",
+        "title": "LIVE: validasi password kosong",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 7949,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e0064d9d7ea508df57e1-1",
+        "title": "LIVE: validasi password kosong",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 5499,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-ec8cae8ade69e2187f2a-0",
+        "title": "LIVE: validasi username kosong",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 7677,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-ec8cae8ade69e2187f2a-1",
+        "title": "LIVE: validasi username kosong",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35155,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e3c21c09958b2bf7fac1-0",
+        "title": "LIVE: validasi username hanya spasi",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 7315,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e3c21c09958b2bf7fac1-1",
+        "title": "LIVE: validasi username hanya spasi",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35145,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-d2161097eff25a4a93b3-0",
+        "title": "LIVE: navigasi keyboard dan submit dengan Enter",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 6235,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-d2161097eff25a4a93b3-1",
+        "title": "LIVE: navigasi keyboard dan submit dengan Enter",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 4902,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-7157443476ebfba67f4c-0",
+        "title": "LIVE: reload tetap meminta autentikasi",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 9611,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-7157443476ebfba67f4c-1",
+        "title": "LIVE: reload tetap meminta autentikasi",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35522,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e175bb013dcaed01d125-0",
+        "title": "LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 8056,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-e175bb013dcaed01d125-1",
+        "title": "LIVE: tidak ada horizontal overflow dan tombol dapat dijangkau",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35730,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0fa54975f2224cf79b8b-0",
+        "title": "LIVE: boot halaman tanpa exception JavaScript",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 9523,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-0fa54975f2224cf79b8b-1",
+        "title": "LIVE: boot halaman tanpa exception JavaScript",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35757,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-892d156c216956fc94dd-0",
+        "title": "MOCK: username tidak ditemukan dan input dinormalisasi",
+        "project": "desktop-chromium",
+        "status": "timedOut",
+        "duration": 35335,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-892d156c216956fc94dd-1",
+        "title": "MOCK: username tidak ditemukan dan input dinormalisasi",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35249,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-75d266fccfec54137a22-0",
+        "title": "MOCK: karyawan tidak aktif ditolak",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 6478,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-75d266fccfec54137a22-1",
+        "title": "MOCK: karyawan tidak aktif ditolak",
+        "project": "mobile-chromium",
+        "status": "timedOut",
+        "duration": 35814,
+        "steps": [],
+        "error": "Test timeout of 30000ms exceeded while running \"beforeEach\" hook.\n\n  1 | import { test, expect } from '@playwright/test';\n  2 |\n> 3 | test.beforeEach(async ({ page }) => {\n    |      ^\n  4 |   await page.route('**/*', route => {\n  5 |     if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();\n  6 |     return route.abort('blockedbyclient');\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:3:6\nError: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n  - navigating to \"https://edvanusd.github.io/universe-crm/\", waiting until \"load\"\n\n\n   6 |     return route.abort('blockedbyclient');\n   7 |   });\n>  8 |   await page.goto('./');\n     |              ^\n   9 |   await expect(page.getByRole('heading', { name: 'Masuk ke akun Anda' })).toBeVisible();\n  10 | });\n  11 |\n    at /workspace/708c14f0-1ad3-4231-8bdd-e9958cdd69dc/work/output/universe-crm-tests/tests/login.spec.ts:8:14"
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-830b5fc76cdf964bf679-0",
+        "title": "MOCK: kredensial salah ditangani oleh UI",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 5564,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-830b5fc76cdf964bf679-1",
+        "title": "MOCK: kredensial salah ditangani oleh UI",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 10302,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-c7fb2887496f732171dc-0",
+        "title": "MOCK: tombol dinonaktifkan selama request lalu aktif kembali",
+        "project": "desktop-chromium",
+        "status": "passed",
+        "duration": 5794,
+        "steps": [],
+        "error": ""
+      },
+      {
+        "id": "41d3fd2474a19feb00a1-c7fb2887496f732171dc-1",
+        "title": "MOCK: tombol dinonaktifkan selama request lalu aktif kembali",
+        "project": "mobile-chromium",
+        "status": "passed",
+        "duration": 6744,
+        "steps": [],
+        "error": ""
+      }
+    ],
+    "logs": []
+  }
+]
