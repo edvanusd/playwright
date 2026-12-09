@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universe — Test runner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./github.js?v=2" defer></script>
+  <script src="./app.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <header class="app-header">
+    <div class="project-title"><a href="#ringkasan">universe</a><span>/</span><strong>Test runner</strong></div>
+    <div class="header-links"><span id="runnerState" class="status neutral">Memeriksa runner…</span><a href="https://github.com/edvanusd/playwright" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+  </header>
+  <nav class="tabs" aria-label="Navigasi dashboard">
+    <button data-view="overview" class="nav-item active" aria-current="page">Hasil test</button>
+    <button data-view="execute" class="nav-item">Jalankan test</button>
+    <button data-view="history" class="nav-item">Riwayat</button>
+    <button data-view="guide" class="nav-item">Petunjuk</button>
+  </nav>
+  <main id="main">
+    <div class="page-heading"><div><h1 id="pageTitle">Hasil test</h1><p id="pageSubtitle">Hasil eksekusi terakhir dan detail per skenario.</p></div><button class="primary" id="openExecute">Jalankan test</button></div>
+    <div class="target-line"><span>Target</span><a href="https://edvanusd.github.io/universe-crm/" target="_blank" rel="noopener noreferrer">edvanusd.github.io/universe-crm/ ↗</a><span class="target-mode">Hanya-baca</span></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <section id="viewOverview" class="view" aria-label="Hasil pengujian">
+      <div class="run-toolbar"><span id="selectedMeta">Memuat hasil…</span><div class="toolbar-actions"><button class="text-button" id="refresh">Perbarui</button><button class="outline" id="download">Unduh JSON</button></div></div>
+      <dl class="metrics">
+        <div class="metric"><dt>Total test</dt><dd id="metricTotal">—</dd><small id="metricProfile">—</small></div>
+        <div class="metric passed"><dt>Lolos</dt><dd id="metricPassed">—</dd><small id="metricRate">—</small></div>
+        <div class="metric failed"><dt>Gagal / timeout</dt><dd id="metricFailed">—</dd><small id="metricFailureNote">—</small></div>
+        <div class="metric"><dt>Durasi</dt><dd id="metricDuration">—</dd><small id="metricFinished">—</small></div>
+      </dl>
+      <div id="runProgress" class="progress-panel" hidden><div><strong>GitHub Actions antre / berjalan</strong><span id="progressCount"></span><button id="cancel" class="danger-button">Hentikan</button></div><p>Detail skenario tersedia setelah test selesai dan Pages diperbarui.</p><progress id="progress" max="100" value="0" aria-label="Kemajuan eksekusi"></progress></div>
+      <div id="seedNote" class="warning-note" hidden><strong>Catatan run awal</strong><span>8 timeout terjadi saat menunggu Google Fonts. Ini belum membuktikan bug login.</span></div>
+      <div class="results-layout">
+        <section class="results-panel" aria-labelledby="resultsHeading">
+          <div class="panel-heading"><h2 id="resultsHeading">Skenario</h2><span id="scenarioCount" class="count-label">—</span></div>
+          <div class="filters"><input id="search" type="search" placeholder="Cari skenario" aria-label="Cari skenario"><select id="statusFilter" aria-label="Filter status"><option value="all">Semua status</option><option value="passed">Lolos</option><option value="failed">Gagal / timeout</option><option value="running">Berjalan</option></select></div>
+          <div class="table-scroll"><table class="result-table"><thead><tr><th scope="col">Skenario</th><th scope="col">Desktop</th><th scope="col">Mobile</th></tr></thead><tbody id="matrix"><tr><td colspan="3" class="empty">Memuat hasil…</td></tr></tbody></table></div>
+          <div class="table-note">LIVE: respons nyata <span>·</span> MOCK: respons disimulasikan</div>
+        </section>
+        <aside class="detail-panel" aria-labelledby="detailHeading"><div class="panel-heading"><h2 id="detailHeading">Detail test</h2><span class="count-label">Pilih status di tabel</span></div><div id="testDetail" class="detail-content"><p class="empty">Pilih hasil desktop atau mobile.</p></div></aside>
+      </div>
+      <section class="recent-panel" aria-labelledby="recentHeading"><div class="panel-heading"><h2 id="recentHeading">Riwayat terbaru</h2><button class="text-button" id="allHistory">Semua riwayat →</button></div><div id="recentRuns"></div></section>
+    </section>
+
+    <section id="viewExecute" class="view" hidden aria-label="Eksekusi pengujian">
+      <div class="execution-layout">
+        <form id="runForm" class="execution-form">
+          <fieldset><legend>Suite</legend><label class="suite-option"><input type="radio" name="suite" value="smoke" checked><span><strong>Smoke & validasi login</strong><small>14 test per profil. LIVE + MOCK. Tidak memerlukan akun.</small></span></label><label class="suite-option"><input type="radio" name="suite" value="auth"><span><strong>Login & navigasi CRM</strong><small>1 alur per profil, 12 langkah. Memerlukan akun QA.</small></span></label></fieldset>
+          <fieldset><legend>Profil Chromium</legend><div class="profile-options"><label><input type="radio" name="profile" value="desktop">Desktop</label><label><input type="radio" name="profile" value="mobile">Mobile</label><label><input type="radio" name="profile" value="both" checked>Keduanya</label></div><p class="help">Mobile menggunakan emulasi Pixel 7, bukan perangkat fisik.</p></fieldset>
+          <div id="credentials" class="credentials" hidden><h2>Akun QA</h2><p>Tambahkan <code>CRM_TEST_USERNAME</code> dan <code>CRM_TEST_PASSWORD</code> pada Repository Secrets. Password CRM tidak dimasukkan ke dashboard.</p><div hidden><input id="username" disabled><input id="password" type="password" disabled></div><label class="confirmation"><input id="confirmAuth" type="checkbox"><span>Saya mengizinkan login dan logout global akun QA. Logout dapat mengakhiri sesi akun pada perangkat lain.</span></label></div>
+          <div class="submit-row"><button class="primary" id="runSubmit" type="submit">Jalankan pengujian</button><span>Satu eksekusi sekaligus. Tanpa retry otomatis.</span></div>
+        </form>
+        <aside class="execution-help">
+          <h2>Eksekusi melalui GitHub</h2><p>Dashboard menampilkan hasil publik. Menjalankan test memerlukan akses repository.</p><a href="https://github.com/edvanusd/playwright/actions/workflows/test.yml" target="_blank" rel="noopener noreferrer" class="outline">Buka Actions ↗</a><p class="help">Pilih <strong>Run workflow</strong> untuk menjalankan tanpa token di dashboard.</p>
+          <details class="github-control"><summary>Gunakan token untuk eksekusi dari sini</summary><div class="github-connect"><label for="githubToken">Token GitHub</label><input id="githubToken" type="password" autocomplete="off" placeholder="Token dengan izin Actions write"><div class="connection-actions"><button id="connectGithub" class="outline" type="button">Hubungkan</button><button id="disconnectGithub" class="text-button" type="button">Putuskan</button></div><p id="githubConnection" role="status">Belum terhubung</p><p class="help">Token hanya di memori tab dan dikirim ke API GitHub. Tidak disimpan; jangan bagikan token Anda.</p></div></details>
+          <div class="scope-note"><h2>Cakupan</h2><p>Membaca halaman dan menu CRM. Tidak membuat, mengedit, menghapus, atau memindahkan data. Gunakan akun QA khusus.</p><p>Status antre / berjalan diperbarui otomatis. Detail hasil muncul setelah publikasi Pages selesai.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="viewHistory" class="view" hidden aria-label="Riwayat pengujian"><div class="panel-heading history-heading"><h2>Eksekusi tersimpan</h2><span class="count-label" id="historyCount">0 run</span></div><div id="historyRuns"></div></section>
+    <section id="viewGuide" class="view" hidden aria-label="Petunjuk dashboard"><div class="guide-layout"><section><h2>Membaca hasil</h2><dl class="guide-list"><dt>Lolos</dt><dd>Assertion terpenuhi pada cakupan test tersebut. Bukan jaminan seluruh CRM bebas bug.</dd><dt>Timeout</dt><dd>Waktu tunggu habis. Buka detail untuk membedakan masalah aplikasi dan pemuatan dependency.</dd><dt>LIVE / MOCK</dt><dd>LIVE menggunakan respons nyata. MOCK menyimulasikan respons login untuk memeriksa perilaku UI.</dd><dt>Alur autentikasi</dt><dd>12 langkah berurutan dihitung sebagai satu test per profil. Langkah setelah kegagalan mungkin belum dijalankan.</dd></dl></section><section><h2>Eksekusi & akses</h2><p>Jalankan melalui Actions → Run workflow, atau hubungkan token GitHub sementara pada menu Jalankan test.</p><p>Akun CRM menggunakan Repository Secrets. Token dashboard hanya berada di memori tab; putuskan koneksi atau tutup tab setelah selesai.</p><p>Dashboard dan hasilnya publik. Jangan gunakan data sensitif. Eksekusi dibatasi izin Actions pada repository.</p><h2>Batasan</h2><p>Chromium desktop dan emulasi mobile. Belum mencakup Firefox, WebKit, CRUD, perangkat fisik, atau audit keamanan.</p><p>Hingga 50 run tersimpan. Kuota API GitHub dan cache Pages dapat menunda pembaruan hasil.</p></section></div></section>
+    <footer><span>Universe CRM · Playwright 1.65.2</span><a href="https://github.com/edvanusd/playwright/actions/workflows/test.yml" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a></footer>
+  </main>
+</body>
+</html>
