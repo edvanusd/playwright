@@ -2,6 +2,10 @@
 
 Dashboard publik untuk hasil Playwright Universe CRM. GitHub Pages menyajikan dashboard; GitHub Actions menjalankan browser. Tidak ada server Node.js pada Pages.
 
+## Tampilan
+
+Konsol QA dengan navigasi tab, ringkasan angka dalam satu baris, tabel skenario desktop/mobile, dan panel detail test. Tanpa sidebar, slogan, kartu promosi, font eksternal, atau animasi. Form token GitHub ada pada bagian opsional di menu Jalankan test; halaman hasil tidak terhalang formulir koneksi. Tabel dapat difilter, hasil dapat diunduh sebagai JSON, dan layout menyesuaikan layar mobile. Mekanisme Actions serta keamanan credential tidak berubah.
+
 ## Eksekusi
 
 Cara tanpa token dalam dashboard: buka tab **Actions → Universe QA → Run workflow**, pilih `smoke` atau `auth` dan profil, lalu jalankan. Dashboard menyegarkan status Actions dan hasil setelah publikasi selesai.

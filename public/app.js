@@ -3,10 +3,10 @@ const labels = { passed: 'Lolos', failed: 'Gagal', timedOut: 'Timeout', skipped:
 const suiteNames = { smoke: 'Smoke & validasi login', auth: 'Login & navigasi CRM' };
 const profileNames = { desktop: 'Desktop', mobile: 'Mobile', both: 'Desktop & mobile' };
 const viewInfo = {
-  overview: ['Ringkasan', 'Pengujian, lebih terlihat.', 'Jalankan test. Temukan kendala. Lihat hasilnya dalam satu tempat.'],
-  execute: ['Eksekusi test', 'Siap untuk pengujian berikutnya?', 'Pilih suite, tentukan profil browser, lalu jalankan Playwright.'],
-  history: ['Riwayat eksekusi', 'Setiap run punya cerita.', 'Telusuri hasil sebelumnya dan bandingkan cakupan pengujian.'],
-  guide: ['Panduan', 'Pahami hasil, bukan hanya status.', 'Cakupan, cara membaca hasil, dan batasan yang perlu diketahui.'],
+  overview: ['Hasil test', 'Hasil eksekusi terakhir dan detail per skenario.'],
+  execute: ['Jalankan test', 'Pilih suite dan profil. Eksekusi menggunakan GitHub Actions.'],
+  history: ['Riwayat', 'Eksekusi sebelumnya, termasuk test yang dihentikan.'],
+  guide: ['Petunjuk', 'Cara menjalankan test, membaca hasil, dan batasan akses.'],
 };
 let state = { token: '', runs: [], activeId: null };
 let selectedId = null;
@@ -21,6 +21,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&a
 const seconds = ms => ms == null ? '—' : ms >= 60_000 ? `${(ms / 60_000).toFixed(1)} m` : `${(ms / 1000).toFixed(1)} s`;
 const date = iso => iso ? new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)) : '—';
 const badge = (status, extra = '') => `<span class="status ${escape(status)} ${extra}">${escape(labels[status] || status)}</span>`;
+const displayRunId = run => run.githubRunId || run.id.slice(0, 8);
 
 function navigate(next) {
   if (!viewInfo[next]) return;
@@ -31,8 +32,8 @@ function navigate(next) {
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   });
-  const [crumb, title, subtitle] = viewInfo[next];
-  $('crumb').textContent = crumb; $('pageTitle').textContent = title; $('pageSubtitle').textContent = subtitle;
+  const [title, subtitle] = viewInfo[next];
+  $('pageTitle').textContent = title; $('pageSubtitle').textContent = subtitle;
   $('openExecute').hidden = next === 'execute';
   location.hash = { overview: 'ringkasan', execute: 'eksekusi', history: 'riwayat', guide: 'panduan' }[next];
 }
@@ -49,11 +50,11 @@ function renderRuns() {
   const signature = JSON.stringify(state.runs);
   if (signature === historySignature) return;
   historySignature = signature;
-  const row = run => `<div class="run-row"><div><strong>${escape(suiteNames[run.suite])}</strong><small>${escape(date(run.startedAt))} · ${escape(profileNames[run.profile])}${run.source === 'import' ? ' · laporan awal' : ''}</small></div><span class="run-id">#${escape(run.id.slice(0, 8))}</span>${badge(run.status)}<span class="run-score">${run.summary.passed}/${run.summary.total} lolos</span><button data-run="${escape(run.id)}" aria-label="Lihat hasil ${escape(suiteNames[run.suite])} ${escape(date(run.startedAt))}">Lihat hasil</button></div>`;
-  const empty = '<div class="empty">Belum ada eksekusi. Pilih “Eksekusi baru” untuk menjalankan test pertama.</div>';
+  const row = run => `<div class="run-row"><div><strong>${escape(suiteNames[run.suite])}</strong><small>${escape(date(run.startedAt))} · ${escape(profileNames[run.profile])}${run.source === 'import' ? ' · laporan awal' : ''}</small></div><span class="run-id">#${escape(displayRunId(run))}</span>${badge(run.status)}<span class="run-score">${run.summary.passed}/${run.summary.total} lolos</span><button data-run="${escape(run.id)}" aria-label="Lihat hasil ${escape(suiteNames[run.suite])} ${escape(date(run.startedAt))}">Lihat hasil</button></div>`;
+  const empty = '<div class="empty">Belum ada eksekusi. Pilih “Jalankan test” untuk memulai.</div>';
   $('recentRuns').innerHTML = state.runs.slice(0, 3).map(row).join('') || empty;
   $('historyRuns').innerHTML = state.runs.map(row).join('') || empty;
-  $('historyCount').textContent = `${state.runs.length} RUN`;
+  $('historyCount').textContent = `${state.runs.length} run`;
 }
 function renderMetrics(run) {
   const s = run.summary;
@@ -63,11 +64,11 @@ function renderMetrics(run) {
   $('metricPassed').textContent = s.passed;
   $('metricFailed').textContent = failed;
   $('metricProfile').textContent = profileNames[run.profile];
-  $('metricRate').textContent = evaluated ? `${Math.round(s.passed / evaluated * 100)}% dari test yang selesai` : run.status === 'running' ? 'Menunggu assertion selesai' : 'Tidak ada assertion yang selesai';
-  $('metricFailureNote').textContent = s.timedOut ? `${s.timedOut} timeout · ${s.failed} gagal` : failed ? 'Buka detail untuk penyebabnya' : 'Tidak ada kegagalan tercatat';
+  $('metricRate').textContent = evaluated ? `${Math.round(s.passed / evaluated * 100)}% test selesai` : run.status === 'running' ? 'Menunggu hasil' : 'Belum ada hasil';
+  $('metricFailureNote').textContent = s.timedOut ? `${s.timedOut} timeout · ${s.failed} gagal` : failed ? 'Lihat detail test' : 'Tidak ada kegagalan';
   $('metricDuration').textContent = seconds(run.duration ?? (run.status === 'running' ? Date.now() - Date.parse(run.startedAt) : null));
   $('metricFinished').textContent = run.endedAt ? `Selesai ${date(run.endedAt)}` : 'Sedang berjalan';
-  $('selectedMeta').innerHTML = `<strong>${escape(suiteNames[run.suite])}</strong> · #${escape(run.id.slice(0, 8))} · ${escape(date(run.startedAt))} · ${badge(run.status)}`;
+  $('selectedMeta').innerHTML = `<strong>${escape(suiteNames[run.suite])}</strong> · #${escape(displayRunId(run))} · ${escape(date(run.startedAt))} · ${badge(run.status)}`;
   $('seedNote').hidden = !(run.source === 'import' && run.suite === 'smoke' && s.timedOut);
   const busy = state.activeId === run.id;
   $('runProgress').hidden = !busy;
@@ -87,24 +88,24 @@ function renderMatrix() {
     groups.get(test.title).push(test);
   }
   const visible = [...groups].filter(([title, tests]) => title.toLowerCase().includes(query) && (filter === 'all' || tests.some(t => filter === 'failed' ? ['failed', 'timedOut'].includes(t.status) : t.status === filter)));
-  $('scenarioCount').textContent = `${visible.length} SKENARIO`;
+  $('scenarioCount').textContent = `${visible.length} skenario`;
   const cell = (tests, project) => {
     const test = tests.find(t => t.project === `${project}-chromium`);
-    if (!test) return '<div class="cell missing">—</div>';
-    return `<div class="cell"><button class="status ${escape(test.status)} ${test.id === selectedTest ? 'selected' : ''}" data-test="${escape(test.id)}" aria-label="Detail ${escape(test.title)}, ${project}, ${escape(labels[test.status])}">${escape(labels[test.status] || test.status)}</button><small>${test.duration ? seconds(test.duration) : ''}</small></div>`;
+    if (!test) return '<td><span class="missing">—</span></td>';
+    return `<td><div class="cell"><button class="status ${escape(test.status)} ${test.id === selectedTest ? 'selected' : ''}" data-test="${escape(test.id)}" aria-label="Detail ${escape(test.title)}, ${project}, ${escape(labels[test.status])}" aria-pressed="${test.id === selectedTest}">${escape(labels[test.status] || test.status)}</button><small>${test.duration ? seconds(test.duration) : ''}</small></div></td>`;
   };
-  $('matrix').innerHTML = visible.map(([title, tests], index) => {
+  $('matrix').innerHTML = visible.map(([title, tests]) => {
     const type = title.startsWith('MOCK') ? 'MOCK' : 'LIVE';
     const cleanTitle = title.replace(/^(?:LIVE AUTH|LIVE|MOCK):\s*/, '');
-    return `<div class="scenario-row"><div><div class="scenario-title">${escape(cleanTitle)}</div><div class="scenario-meta"><span class="type-tag ${type === 'MOCK' ? 'mock' : ''}">${type}</span><span>${selectedRun.suite === 'auth' ? '12 LANGKAH · END-TO-END' : 'LOGIN · CHROMIUM'}</span></div></div>${cell(tests, 'desktop')}${cell(tests, 'mobile')}</div>`;
-  }).join('') || `<div class="empty">${selectedRun.status === 'running' && !selectedRun.tests.length ? 'Playwright menyiapkan browser dan daftar test…' : 'Tidak ada skenario yang cocok dengan filter.'}</div>`;
+    return `<tr class="scenario-row ${tests.some(t => t.id === selectedTest) ? 'is-selected' : ''}"><td><div class="scenario-title">${escape(cleanTitle)}</div><div class="scenario-meta"><span class="type-tag ${type === 'MOCK' ? 'mock' : ''}">${type}</span>${selectedRun.suite === 'auth' ? ' · 12 langkah' : ''}</div></td>${cell(tests, 'desktop')}${cell(tests, 'mobile')}</tr>`;
+  }).join('') || `<tr><td colspan="3" class="empty">${selectedRun.status === 'running' && !selectedRun.tests.length ? 'Actions antre / berjalan. Menunggu hasil dipublikasikan.' : 'Tidak ada skenario yang cocok dengan filter.'}</td></tr>`;
 }
 function renderDetail() {
   if (!selectedRun) return;
   const test = selectedRun.tests.find(t => t.id === selectedTest);
   if (!test) { $('testDetail').innerHTML = '<div class="empty">Pilih status desktop atau mobile untuk melihat detail.</div>'; return; }
   const steps = test.steps?.length ? `<div class="detail-label">LANGKAH EKSEKUSI</div><ol class="steps">${test.steps.map(step => `<li><span class="step-dot ${escape(step.status)}">${step.status === 'passed' ? '✓' : step.status === 'failed' ? '!' : '·'}</span><span>${escape(step.title)}</span><small>${step.duration ? seconds(step.duration) : ''}</small></li>`).join('')}</ol>` : '';
-  const result = test.error ? `<div class="detail-label">PENYEBAB KEGAGALAN</div><pre class="detail-error">${escape(test.error)}</pre>` : `<div class="detail-ok">${test.status === 'passed' ? '<strong>✓ Assertion terpenuhi.</strong>Hasil sesuai ekspektasi pada cakupan skenario ini.' : test.status === 'running' ? 'Playwright sedang memeriksa skenario ini. Hasil akan diperbarui otomatis.' : 'Test belum selesai. Tidak ada hasil assertion yang dapat disimpulkan.'}</div>`;
+  const result = test.error ? `<div class="detail-label">Pesan kegagalan</div><pre class="detail-error">${escape(test.error)}</pre>` : `<div class="detail-ok">${test.status === 'passed' ? '<strong>Assertion terpenuhi.</strong>Tidak ada error pada skenario ini.' : test.status === 'running' ? 'Menunggu hasil dari Actions.' : 'Test belum selesai. Belum ada hasil assertion.'}</div>`;
   const logs = (selectedRun.logs || []).slice(-20).map(line => `${new Date(line.at).toLocaleTimeString('id-ID')}  ${line.message}`).join('\n');
   $('testDetail').innerHTML = `<div class="detail-title">${escape(test.title.replace(/^(?:LIVE AUTH|LIVE|MOCK):\s*/, ''))}</div><div class="detail-meta">${badge(test.status)}<span>${test.project === 'desktop-chromium' ? 'Desktop' : 'Mobile'}</span><span>${seconds(test.duration)}</span></div>${result}${steps ? `<div class="steps-block">${steps}</div>` : ''}<details class="log-details"><summary>Log runner · ${selectedRun.logs?.length || 0} event</summary><div class="log-lines">${escape(logs || 'Tidak ada log untuk laporan impor.')}</div></details>`;
 }
@@ -116,7 +117,7 @@ async function refresh() {
     $('runnerState').textContent = state.activeId ? 'Runner aktif' : state.runnerAvailable ? 'Runner tersedia' : 'Runner belum terpasang';
     $('runnerState').className = `status ${state.activeId ? 'running' : state.runnerAvailable ? 'passed' : 'failed'}`;
     $('runSubmit').disabled = Boolean(state.activeId) || !state.runnerAvailable;
-    $('runSubmit').innerHTML = state.activeId ? 'Tunggu eksekusi aktif selesai' : '<svg><use href="#i-play"/></svg>Jalankan pengujian';
+    $('runSubmit').textContent = state.activeId ? 'Menunggu eksekusi aktif' : 'Jalankan pengujian';
     renderRuns();
     if (notifyRun) {
       const finished = state.runs.find(run => run.id === notifyRun && run.status !== 'running');
@@ -158,7 +159,10 @@ $('statusFilter').addEventListener('change', renderMatrix);
 document.querySelectorAll('input[name="suite"]').forEach(input => input.addEventListener('change', credentialsChanged));
 document.addEventListener('click', async event => {
   const testButton = event.target.closest('[data-test]');
-  if (testButton) { selectedTest = testButton.dataset.test; renderMatrix(); renderDetail(); }
+  if (testButton) {
+    selectedTest = testButton.dataset.test; renderMatrix(); renderDetail();
+    [...document.querySelectorAll('#matrix [data-test]')].find(button => button.dataset.test === selectedTest)?.focus({ preventScroll: true });
+  }
   const runButton = event.target.closest('[data-run]');
   if (runButton) { selectedId = runButton.dataset.run; selectedTest = null; detailSignature = ''; navigate('overview'); await refresh(); }
 });
